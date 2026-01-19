@@ -2,11 +2,9 @@
 
 La première étape de cette analyse est l'assemblage du génome à partir de reads longs. L'outil Canu est dédié a l'assemblage de reads longs (PacBio/Nanopore) et fonctionne en trois phases; la réduction des erreurs de séquençage, le suppression des régions de faible qualité et l'assemblage basé sur le chevauchement des reads. Canu utilise les reads PacBio non manipulé pour produire un fichier fasta du génome assemblé.
 
-[commande]
-
 ### Questions
 
-[ interpretation]
+### Interpretation
 
 ## Évaluation de l’assemblage 
 
@@ -15,13 +13,13 @@ La deuxième étape est l'évaluation de la qualité de l'assemblage faite avec 
 -r sequence_refde_E747.fasta → génome de référence (NCBI CP003583.1)
 E745.fasta → génome assemblé à évaluer
 
-Commande 
+### Commande 
 
 (quast_env) maevasama@MacBook-Air-de-Maeva genome % quast -o quast_output -r /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/sequence_refde_E747.fasta /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/E745.fasta 
 
-[ question]
+### Questions
 
-[ interpretation]
+### Interpretation
 
 
 ## Annotation 
@@ -32,13 +30,13 @@ E745.fasta→ génome assemblé en entrée
 --prefix E747_annote_prokka→ préfixe commun aux fichiers générés
 
 
-Commande
+### Commande
 
 (prokka_env) maevasama@MacBook-Air-de-Maeva genome % prokka /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/E745.fasta --outdir prokka_output --prefix E747_annote_prokka 
 
-[ question]
+### Questions
 
-[ interpretation]
+### Interpretation
 
 
 ## Traitement des reads
@@ -53,7 +51,7 @@ LEADING / TRAILING : coupe bases de mauvaise qualité
 SLIDINGWINDOW : trimming dynamique
 MINLEN : longueur minimale des reads
 
-Commande 
+### Commande 
 
 (base) maevasama@MacBook-Air-de-Maeva prokka_output % fastqc /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797969.subsampled_1.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797969.subsampled_2.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797970.subsampled_1.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797970.subsampled_2.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797971.subsampled_1.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797971.subsampled_2.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797972.subsampled_1.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797972.subsampled_2.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797973.subsampled_1.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797973.subsampled_2.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797974.subsampled_1.fastq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/0.Raw-data/ERR1797974.subsampled_2.fastq.gz 
  
@@ -71,9 +69,9 @@ Fastqc /multiqc apres trim> controle qualité :
  
 multiqc fastqc_aptrim/ -o multiqc_aptrim/ 
 
-[ question]
+### Questions
 
-[ interpretation]
+### Interpretation
 
 ## Alignement
 
@@ -82,15 +80,15 @@ bwa : E745.fasta→ génome de référence
 ERRXX_R1_paired.fq.gz / ERRXX_R2_paired.fq.gz → reads paired-end nettoyés
 samtools :  ERRXX_sorted → préfixe du fichier BAM trié généré
 
-Commande 
+### Commande 
 
 bwa index ../genome/E745.fasta 
 
 (base) maevasama@MacBook-Air-de-Maeva raw_data % mkdir -p /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/6.Mapping_results; for id in 69 70 71 72 73 74; do echo "--- Mapping ERR${id} en cours ---"; bwa mem -t 8 /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/E745.fasta /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/3.trimmed/ERR${id}_R1_paired.fq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/3.trimmed/ERR${id}_R2_paired.fq.gz | samtools view -Sb - | samtools sort - /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/6.Mapping_results/ERR${id}_sorted; samtools index /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/6.Mapping_results/ERR${id}_sorted.bam; done 
 
-[ question]
+### Questions
 
-[ interpretation]
+### Interpretation
 
 
 ## Analyse de l’expression différentielle 
@@ -105,7 +103,7 @@ volacano plot :
 heatmap :
 
 
-Commande 
+### Commande 
 
 conda create -n env_htseq python=3.12 -y 
 conda activate env_htseq 
@@ -165,6 +163,6 @@ pheatmap(matrix_data, 
 dev.off() 
 
 
-[ question]
+### Questions
 
-[ interpretation]
+### Interpretation
