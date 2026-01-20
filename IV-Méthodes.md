@@ -19,6 +19,42 @@ E745.fasta → génome assemblé à évaluer
 
 ### Questions
 
+#### Que signifient des mesures comme N50, N90, etc. ?  
+ 
+Ces mesures sont des indicateurs pour évaluer la continuité d’un assemblage génomique. Elles permettent de voir si le génome a été reconstruit en quelques gros morceaux ou s’il est fragmenté en plusieurs petites séquences. 
+N50 correspond à 50% de l’assemblage qui est dans les contigs. Plus il est grand, mieux c’est. 
+L50 correspond au nombre de contigs nécessaire pour atteindre 50% du génome. Plus c’est faible mieux c’est. 
+N90 indique la qualité de 90% de l’assemblage. 
+ 
+#### Comment peuvent-elles vous aider à évaluer la qualité de votre assemblage ? 
+ 
+Un N50 élevé signifie que la moitié du génome est contenue dans de très grands fragments. Notre N50 est de 2 765 010 bp. Comme la longueur totale est de 3 168 410 bp, cela signifie qu’un seul fragment contient plus de la moitié des données. Quand le N90 est élevé, cela signifie que même les parties moins bien assemblées sont stockée dans des fragments exploitables. Notre N90 est de 223688 bp. Cela montre que 90% du génome est stockée dans des morceaux de 223 bp. Un L50 se doit d’être faible car cela indique un meilleur assemblage. Le nôtre est à 1 ce qui nous montre que le plus grand contig représente à lui seul la moitié du génome. 
+ 
+ 
+#### Quelle mesure est la plus pertinente pour résumer la qualité de l’assemblage (N50, nombre d’ORF, complétude, taille totale, plus long contig, etc.) 
+ 
+Les mesures les plus importantes pour résumé la qualité sont : 
+Le N50 car il résume en valeur la taille des morceaux de notre assemblage 
+Mésassemblages : Nous étudions ce paramètre aussi car le N50 ne suffit pas. Le N50 dévoile la longueur physique des morceaux sas vérifier s’ils sont corrects. Notre rapport indique 86 mésassemblages, cela signifie que nos longs contigs contiennent des erreurs de structure. 
+La fraction du génome : sert à vérifier quel pourcentage du génome a été retrouvé dans les contigs. D’après notre assemblage, une fraction de 92% signifie qu’une grande majorité de la référence a été retrouvé. Cependant, il manque environ 7% de la séquence de référence 
+ 
+ 
+#### Comment votre assemblage se compare-t-il à l’assemblage de référence ? Qu’est-ce qui a pu causer les différences ? 
+ 
+De plus, quand nous regardons la longueur non alignée, nous voyons que 562 373 bp de l’assemblage ne correspond pas à la référence, on peut supposer qu’il s’agit de plasmide ou d’une contamination. Dans l’étude d’une bactérie, la souche peut posséder des plasmides que le génome de référence n’a pas. Cela expliquerait pourquoi la longueur totale de l’assemblage est plus grande que celle de la référence. + distance évolutive 
+ 
+ 
+#### Pourquoi pensez-vous que votre assemblage est meilleur / moins bon que celui disponible publiquement ?  
+ 
+ Pour déterminer si notre assemblage est meilleur ou pas comparé à la référence, il faudrait se focaliser sur la continuité et les divergences structurelles. 
+ 
+Notre assemblage pourrait être considéré comme meilleur car avec 7 contigs et un L50 de 1, notre assemblage est solide. Notre plus grand fragment mesure 2 765 010 bp ce qui est plus long que la référence publique (2 698 137). Cela suggère que l’on a obtenu la reconstitution du génome en un seul bloc. La différence de pair de base entre les 2 fichiers peut être expliqué par le fait qu’il peut s’agir de contenu additionnel tel que des plasmides.  
+ 
+Néanmoins, nous remarquons une instabilité structurelle visible pas des mésassemblages et une incomplétude par rapport à la référence (l’assemblage ne couvre que 92% de la référence publique.  
+ 
+En conclusion, notre assemblage est meilleur pour découvrir de nouveaux gènes spécifiques à la souche E745 mais il est moins bon pour servir d’exemple structurelle à cause du nombre élevé de mésassemblages par rapport au génome public. 
+
+
 ### Interpretation
 
 
@@ -35,6 +71,30 @@ E745.fasta→ génome assemblé en entrée
 (prokka_env) maevasama@MacBook-Air-de-Maeva genome % prokka /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/E745.fasta --outdir prokka_output --prefix E747_annote_prokka 
 
 ### Questions
+
+ 
+#### Quelles informations peut-on trouver dans le fichier de résumé (summary) de Prokka ?  
+On retrouve 
+
+l’organisme: identifiant de la souche, 
+le nombre de contigs: nombre total des sequences traitées,  
+le nombre de bases: longueur totale du génome en paires de bases,  
+le nombre de CDS, de rRNA, tRNA, tmRNA: nombre d’éléments codants et d’ARN structuraux détectés 
+#### Combien de gènes ont été prédits ?  
+Le nombre de genes prédit correspond à la somme de tous les éléments annotés (CDS, rRNA, tRNA, tmRNA), il est de 3182. 
+
+Quel est le nombre d’ARNr, d’ARNt, de séquences codantes (CDS) et de pseudogènes prédits ? 
+rRNA : 18 
+tRNA : 70 
+Séquences codantes (CDS) : 3093 
+Pseudogènes predicted : 0 
+#### Qu’inférez-vous de la présence de pseudogènes dans le fichier de résumé, s’il y en a 
+Il n’y a aucun pseudogenes rapporté dans le fichier. Cela signifie que Prokka n’a pas détecté de codons stops ou des décalages de cadre de lecture. L’absence de pseudogenes est un indicateur de la precision du séquençage et de notre assemblage car cela signifie qu’il y a peu d’erreurs de types insertions/délétions. 
+
+ 
+
+#### Êtes-vous satisfait(e) de l’annotation ? 
+Oui, cette annotation est satisfaisante car on a une cohérence de la densité génique : on a environ 3100 CDS pour un génome de 3,1 Mb. On a un gène par kilobase ce qui semble être la norme pour les procaryotes. 
 
 ### Interpretation
 
