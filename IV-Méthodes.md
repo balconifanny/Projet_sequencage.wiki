@@ -132,6 +132,72 @@ multiqc fastqc_aptrim/ -o multiqc_aptrim/
 
 ### Questions
 
+#### FastQC 
+
+#### Quelle est la structure d’un fichier FASTQ ? 
+ 
+Un fichier fastqc est structuréde cette manière : 
+Ligne 1 : @ , suivi de l’identifiant  
+Ligne 2 : séquence brute de nucleotides (A,T,C,G) 
+Ligne 3 : ommence par + qui sert de séparateur 
+Ligne 4 : chaine de caractère codant le score de qualité pour chaque base de la ligne 2 
+ 
+####Quelle est la qualité des données stockées dans les fichiers FASTQ ? 
+ 
+La qualité des données est stockée sous forme de scores phred. 
+ 
+#### Comment les lectures appariées sont-elles identifiées ? 
+ 
+Les lectures issues d’un séquençage paired-end sont séparées dans 2 fichiers, par exemple E747_R1.fastq et E747_R2.fastq 
+ 
+#### Quelle est la qualité de vos données ? 
+ 
+La qualité globale des données est excellente, pour la majorité des modules : 
+Basic statistiques 
+Per base sequence quality : La quasi-totalité de la lecture se situe dans la zone verte, avec des scores Phred médians supérieurs à 34 tout au long des 150 bp. 
+Per sequence quality scores : Le pic de distribution de la qualité par séquence est centré sur un score de 38, ce qui est très élevé. 
+Contenu en N : Il n'y a pratiquement aucune base indéterminée (N) détectée dans les séquences. 
+Sequence length distribution 
+ 
+ 
+#### Qu’est-ce qui peut générer les problèmes observés dans vos données ? Ceux-ci peuvent-ils poser des problèmes lors des analyses ultérieures ? 
+ 
+ 
+Bien que la qualité soit globalement très bonne, des alertes (Warnings) sont visibles dans le rapport : 
+A. Per base sequence content (Warning) : 
+Observations : On observe une instabilité des proportions de bases (A, C, G, T) tout au long de la lecture  
+Origine : C'est un biais classique lié à l'utilisation d'amorces aléatoires (random hexamers) lors de la préparation de la librairie Illumina. Ces amorces ne se fixent pas de manière parfaitement aléatoire, créant un léger déséquilibre au début du séquençage. 
+Impact : Ce biais n'est généralement pas problématique pour un assemblage de novo ou un alignement, car il ne reflète pas une mauvaise lecture mais un biais de distribution. 
+B. Per sequence GC content 
+C. Sequence Duplication Levels (Warning) : 
+Observations : Le rapport indique un taux de séquences dupliquées légèrement supérieur aux attentes pour un génome de cette taille. 
+Origine : Cela peut être dû à une sur-amplification par PCR lors de la préparation de la librairie ou à une couverture très profonde de certaines zones génomiques (comme les gènes d'ARN ribosomaux ou les plasmides). 
+Impact : Un taux de duplication élevé peut entraîner une estimation faussée de la fréquence de certains variants ou une complexité inutile du graphe d'assemblage. Cependant, pour un assemblage bactérien comme E. faecium, cela aide souvent à couvrir les zones difficiles. 
+D. Overreprensented sequences 
+E. Adaptater content 
+
+#### Trimmomatic 
+
+#### Combien de reads ont été éliminées après le trimming ? 
+ 
+Tous les fichiers unpaired ne sont pas utile. Ils contiennent les lectures qui ont survécu au nettoyage, mais dont le partenaire (l'autre côté de la paire) a été supprimé car il était de trop mauvaise qualité ou trop court. 
+ 
+#### Comment cela peut-il affecter vos analyses et résultats futurs ? 
+ 
+Pour notre assemblage (qui a donné seulement 7 contigs), nous allons principalement utilisé les fichiers paired. 
+ 
+#### Quelle est la qualité de vos données après le trimming ? 
+ 
+Contamination d'adaptateurs : Le trimming a considérablement réduit la présence d'adaptateurs 
+Échantillons exclus : Aucun échantillon n'a été exclu. Les 12 fichiers "paired" indiquent que nos échantillons originaux ont tous fourni assez de données de qualité. 
+ 
+ 
+#### Que font les options LEADING, TRAILING et SLIDINGWINDOW ? 
+ 
+LEADING : Coupe les bases au tout début de la lecture si leur qualité est inférieure au seuil. Cela élimine les erreurs d'amorçage. 
+TRAILING : Coupe les bases à la toute fin de la lecture si elles sont de mauvaise qualité. C'est essentiel car la qualité Illumina chute souvent en fin de lecture. 
+SLIDINGWINDOW : Elle scanne la lecture avec une fenêtre (ex: 4 bases) et coupe tout le reste de la lecture dès que la qualité moyenne de la fenêtre tombe sous un seuil 
+
 ### Interpretation
 
 ## Alignement
