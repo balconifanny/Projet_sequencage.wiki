@@ -142,7 +142,7 @@ Ligne 2 : séquence brute de nucleotides (A,T,C,G)
 Ligne 3 : ommence par + qui sert de séparateur 
 Ligne 4 : chaine de caractère codant le score de qualité pour chaque base de la ligne 2 
  
-####Quelle est la qualité des données stockées dans les fichiers FASTQ ? 
+#### Quelle est la qualité des données stockées dans les fichiers FASTQ ? 
  
 La qualité des données est stockée sous forme de scores phred. 
  
