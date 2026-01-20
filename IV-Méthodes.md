@@ -4,7 +4,6 @@ La première étape de cette analyse est l'assemblage du génome à partir de re
 
 ### Questions
 
-### Interpretation
 
 ## Évaluation de l’assemblage 
 
@@ -55,7 +54,7 @@ Néanmoins, nous remarquons une instabilité structurelle visible pas des mésas
 En conclusion, notre assemblage est meilleur pour découvrir de nouveaux gènes spécifiques à la souche E745 mais il est moins bon pour servir d’exemple structurelle à cause du nombre élevé de mésassemblages par rapport au génome public. 
 
 
-### Interpretation
+
 
 
 ## Annotation 
@@ -95,8 +94,6 @@ Il n’y a aucun pseudogenes rapporté dans le fichier. Cela signifie que Prokka
 
 #### Êtes-vous satisfait(e) de l’annotation ? 
 Oui, cette annotation est satisfaisante car on a une cohérence de la densité génique : on a environ 3100 CDS pour un génome de 3,1 Mb. On a un gène par kilobase ce qui semble être la norme pour les procaryotes. 
-
-### Interpretation
 
 
 ## Traitement des reads
@@ -198,7 +195,6 @@ LEADING : Coupe les bases au tout début de la lecture si leur qualité est inf�
 TRAILING : Coupe les bases à la toute fin de la lecture si elles sont de mauvaise qualité. C'est essentiel car la qualité Illumina chute souvent en fin de lecture. 
 SLIDINGWINDOW : Elle scanne la lecture avec une fenêtre (ex: 4 bases) et coupe tout le reste de la lecture dès que la qualité moyenne de la fenêtre tombe sous un seuil 
 
-### Interpretation
 
 ## Alignement
 
@@ -214,8 +210,6 @@ bwa index ../genome/E745.fasta
 (base) maevasama@MacBook-Air-de-Maeva raw_data % mkdir -p /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/6.Mapping_results; for id in 69 70 71 72 73 74; do echo "--- Mapping ERR${id} en cours ---"; bwa mem -t 8 /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/E745.fasta /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/3.trimmed/ERR${id}_R1_paired.fq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/3.trimmed/ERR${id}_R2_paired.fq.gz | samtools view -Sb - | samtools sort - /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/6.Mapping_results/ERR${id}_sorted; samtools index /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/6.Mapping_results/ERR${id}_sorted.bam; done 
 
 ### Questions
-
-### Interpretation
 
 
 ## Analyse de l’expression différentielle 
@@ -296,5 +290,3 @@ Recherche des gènes "Stars"
 grep -E "00055|00626|00054|02337|00077" /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/prokka_output/E747_annote_prokka.gff | grep "product=" | cut -f 9 | cut -d ';' -f 1,5 
 
 ### Questions
-
-### Interpretation
