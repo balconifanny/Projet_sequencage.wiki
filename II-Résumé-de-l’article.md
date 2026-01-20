@@ -22,7 +22,7 @@ De nouveaux mutants ont été créés avec la délétion des gènes identifiés 
 
 ## Résultats  
 
-L’assemblage du génome a permis d’identifier 6 plasmides et un chromosome de 2,76 Mb. Concernant l’expression du génome, 27,8 % de celui-ci montre une expression différentielle entre le milieu riche et le sérum humain. Les gènes impliqués dans la synthèse des purines a été observé comme étant surexprimés. 37 gènes ont été identifiés comme ‘cruciaux’ pour la croissance de la bactérie dans le sérum humain. XXX 
+L’assemblage du génome a permis d’identifier 6 plasmides et un chromosome de 2,76 Mb. Concernant l’expression du génome, 27,8 % de celui-ci montre une expression différentielle entre le milieu riche et le sérum humain. Les gènes impliqués dans la synthèse des purines a été observé comme étant surexprimés. 37 gènes ont été identifiés comme ‘cruciaux’ pour la croissance de la bactérie dans le sérum humain. 
 
 La croissance des mutants défectueux pour la synthèse des nucléotides ou le transport des sucres est altéré dans le sérum humain. Ces mêmes mutants sont moins virulents que la souche sauvage dans le modèle du poisson-zèbre. 
 
