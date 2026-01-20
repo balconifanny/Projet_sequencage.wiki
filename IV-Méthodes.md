@@ -64,8 +64,9 @@ curl -L -O https://raw.githubusercontent.com/usadellab/Trimmomatic/main/adapters
  
 Boucle:  
 for id in 69 70 71 72 73 74; do echo "-------------------------------------------------------" echo "Traitement de l'échantillon : ERR17979${id}" echo "-------------------------------------------------------" trimmomatic PE -threads 8 \ 0.Raw-data/ERR17979${id}.subsampled_1.fastq.gz \ 0.Raw-data/ERR17979${id}.subsampled_2.fastq.gz \ trimmed/ERR${id}_R1_paired.fq.gz trimmed/ERR${id}_R1_unpaired.fq.gz \ trimmed/ERR${id}_R2_paired.fq.gz trimmed/ERR${id}_R2_unpaired.fq.gz \ ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:50 done 
+
 Fastqc /multiqc apres trim> controle qualité : 
- fastqc trimmed/*_paired.fq.gz -o trimmed/ 
+fastqc trimmed/*_paired.fq.gz -o trimmed/ 
  
 multiqc fastqc_aptrim/ -o multiqc_aptrim/ 
 
@@ -109,6 +110,8 @@ conda create -n env_htseq python=3.12 -y
 conda activate env_htseq 
 conda install -c bioconda htseq -y 
  
+Nous allons créer une version "propre" du fichier GFF qui ne contient que les annotations, pour que HTSeq ne soit pas perturbé. 
+
 Fichier gff :
 sed '/^##FASTA/,$d' /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/prokka_output/E747_annote_prokka.gff > /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/prokka_output/E747_clean.gff 
 comptage: for bam in *_sorted.bam; do echo "Comptage en cours pour $bam..." htseq-count -f bam -r pos -s no -t CDS -i locus_tag \ $bam /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/prokka_output/E747_clean.gff > ${bam%.bam}_counts.txt done 
@@ -162,6 +165,9 @@ pheatmap(matrix_data, 
          main="Expression des 30 gènes les plus significatifs") 
 dev.off() 
 
+Recherche des gènes "Stars"
+
+grep -E "00055|00626|00054|02337|00077" /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/prokka_output/E747_annote_prokka.gff | grep "product=" | cut -f 9 | cut -d ';' -f 1,5 
 
 ### Questions
 
