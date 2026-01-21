@@ -4,6 +4,44 @@ La première étape de cette analyse est l'assemblage du génome à partir de re
 
 ### Questions
 
+#### Quelle est la taille du génome ? 
+
+3 168 410 pb 
+
+#### Rapportez, à partir de l’article, les numéros d’accession des séquences déposées. 
+
+Sur NCBI le numéro d’accession (CP003583.1) 
+
+#### Combien de contigs attendez-vous ? Combien en obtenez-vous réellement ? 
+
+On s’attend à un contig par chromosome et un contig par plasmide. On obtient 7 contigs. 
+
+#### Quelle est la différence entre un « contig » et un « unitig » ? 
+
+Un untig est une unité continue qui ne comporte pas de zones avec plusieurs possibilité elle représente souvent les région tres conservées. Un contig en revanche est composé de plusieurs unitig avec des zones moins conservées ou il y a plusieurs possibilités. 
+
+#### Quelle est la différence entre un « contig » et un « scaffold » ? 
+
+Un contig est une unité continue de zones plus ou moins conservées tandis qu’un scaffold est un assemblage de contig discontinu avec des zones totalement inconnues. 
+
+#### Que sont les k-mers ? 
+
+Les K-mers sont des peites séquences de k bases extraites de reads et permettent de detecter le chevauchement des reads et construire des graphiques d’assemblage. 
+
+ 
+#### Quel(s) k-mer(s) devriez-vous utiliser ? 
+
+ 
+#### Quels sont les problèmes et les avantages du choix d’un petit k-mer ? 
+Et d’un grand k-mer ? 
+
+Les petits k-mers permettent de trouver plus facilement des connections entre les reads et de faire face aux erreurs mais sont présents plusieurs fois dans le génome et peuvent être placer au mauvais endroit surtout dans les régions répétées. Les grands k-mers sont plus spécifiques et permettent d’assembler les régions répétées et de faire moins d’erreurs. 
+
+Les petits k-mers sont donc plus adaptées a des données imparfaites car ils permettent de compenser les erreurs tandis que les grands k mers sont plus adaptés a des données de bonne qualité et permettent un meilleur résultat. 
+
+#### Certains assembleurs incluent une étape de correction des reads avant l’assemblage. En quoi consiste cette étape ? 
+
+Cette étape permet de corriger les erreurs de séquençage en choisissant la base la plus fréquente ce qui reduit le nombre de contigs et améliore la qualité globale de l’assemblage. 
 
 ## Évaluation de l’assemblage 
 
@@ -237,6 +275,49 @@ bwa index ../genome/E745.fasta
 
 ### Questions
 
+#### Quel pourcentage de vos lectures (reads) s’alignent sur vos contigs ? Pourquoi pensez-vous que c’est le cas ? 
+
+ 
+
+#### Quels problèmes potentiels peuvent empêcher des reads d’ARNm de s’aligner correctement sur les gènes du chromosome ? 
+
+Plusieurs facteurs peuvent empêcher l’alignement : 
+
+La contamination par l’ADN génomique 
+Les erreurs de séquençage : mismatchs trop nombreuses peuvent empêcher l’aligneur de reconnaitre le gène 
+Régions répétées : les gènes d’ARNm peuvent se ressembler et un read d’ARNm ne peut pas savoir sur quel gène identique s’aligner 
+ 
+#### Vous attendez-vous à ce que cela soit différent entre des projets procaryotes et eucaryotes ? 
+
+Oui, la différence entre eucaryotes et procaryotes : 
+
+Eucaryotes : les gènes contiennent des introns (zones non codantes) alors que l’ARNm mature ne contient que des exons. Il faudra donc un aligneur spécifique pour réaliser l’alignement. 
+Procaryotes : les gènes ne contiennent que des exons. Donc l’ARNm est la copie exacte de l’ADN du gène. L’alignement est plus simple et direct. 
+#### Quel pourcentage de reads s’alignent sur des gènes ? 
+
+Pour l’ADN -seq : 85 à 90% des reads s’alignent sur les gènes. L’annotation prokka nous montre que 3093 CDS pour 3,1 Mb : ce qui confirme que la majorité de l’ADN code pour des protéines. 
+#### Combien de reads ne s’alignent pas sur des gènes ? Que signifie cela ? 
+
+ 
+
+ 
+#### Comment cela est-il lié au type de données de séquençage que vous analysez ? 
+
+Si nous analisons de l’ADN-seq (génomique) : on s’attend à une couverture uniforme sur tout le génome. 
+
+Si nous analisons de l’ARN-seq (transcriptomique) : on ne voit des reads que à l’endroit où les gènes sont exprimés. 
+
+#### Que déduisez-vous des différences de couverture des reads le long du génome ? 
+
+En observant les fichiers BAM et QUAST, on peut déduire que : 
+Les pics de couverture peuvent indiquer des éléments multi-copies comme des plasmides (souvent très abondants) ou des gènes répétés (ARNr). 
+Les creux de couverture : Zones riches en GC ou séquences "toxiques" qui se séquencent mal. 
+ 
+
+#### Observez-vous de grandes différences entre les réplicats ? 
+
+Les réplicats présentent une homogénéité remarquable après le nettoyage effectué par Trimmomatic. Leurs profils de qualité sont quasi identiques, avec des scores Phred médians élevés montrant une précision de lecture optimale. La signature génomique est constante, le taux de GC restant stable entre  37 et 38 %. Les biais observés, comme le déséquilibre des bases en début de séquence, sont systématiques et partagés par tous. 
+
 
 ## Analyse de l’expression différentielle 
 
@@ -316,3 +397,67 @@ Recherche des gènes "Stars"
 grep -E "00055|00626|00054|02337|00077" /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/prokka_output/E747_annote_prokka.gff | grep "product=" | cut -f 9 | cut -d ';' -f 1,5 
 
 ### Questions
+
+#### Si vos résultats d’expression diffèrent de ceux de l’article publié, quelles pourraient en être les raisons ? 
+
+Si les résultats d’expression diffèrent de la publication, les raisons peuvent être multiples: 
+
+Notre assemblage (3,1Mb) est plus grand que la reference standard (2,7 Mb). On a surement annoté des genes en plus qui n’ont pas été pris en compte dans l’article. 
+On a utilisé plusieurs logiciels pour l’alignement ( BWA et Samtools), ce qui a pu modifier les résultats. 
+#### Comment les différents échantillons et réplicats se regroupent-ils (clustering) entre eux ? 
+
+En observant la Heatmap : 
+
+Nous voyons que les échantillons se regroupent par conditions. Les 3 réplicas du témoin (1,2,3) sont côte à côte et présentent un profil d’expression similaire (blocs de couleurs homogènes). On peut constater la même chose pour les réplicas du sérum. Une variabilité est visible entre les conditions (témoins vs sérum) et non entre les réplicas. Cela valide la robustesse de notre expérience. 
+
+ 
+
+#### Quel est l’effet du choix du seuil de p-value sur les résultats d’expression ? 
+
+L’effet du choix du seuil est important parce que un seuil grand augmente le risque de faux positifs . Dans notre étude, un seuil plus sévère ( 0,01 au lieu de 0,05) diminue le nombre de genes significatifs. Sur notre Volcano plot, on a des genes avec une significativité jusqu’à 10 puissance -200 ce qui permet d’être très sélectif. 
+
+ 
+#### Quelles en sont les implications ? 
+
+Un seuil élevé augmente le risque de faux positifs ( genes identifiées par erreur.  
+
+#### Qu’est-ce que la q-value et en quoi diffère-t-elle de la p-value ? 
+
+La p-value c’est la probabilité qu’un gene apparaisse different par hazard pour un test unique. 
+
+La q-value c’est la p-value corrigée pour des tests multiples. 
+
+ 
+#### Laquelle devez-vous utiliser pour déterminer si un résultat est statistiquement significatif ? 
+
+Pour déterminer si un résultat est statistiquement significatif, On pourrait utiliser la q-value car il couvre plusieurs tests et c’est la p-value corrigée. 
+
+#### Une étape de normalisation est-elle nécessaire ? 
+
+Oui elle est nécessaire pour comparer les échantillons.  
+
+ 
+#### Par rapport à quoi normaliseriez-vous les données ? 
+
+On normalise les données par rapport au nombre total de reads et à la composition de l’ARN.  
+
+ 
+#### DESeq réalise-t-il cette normalisation ? 
+
+DESeq réalise une normalization pour corriger les biais de taille de la librairie. 
+
+#### Que feriez-vous pour augmenter la puissance statistique de votre analyse d’expression ? 
+
+Pour augmenter la puissance de notre analyse, on pourrait: 
+
+Augmenter le nombre de réplicas 
+Augmenter le nombre de reads par échantillon 
+#### Dans le projet de métagénomique, les données n’offrent pas une puissance statistique suffisante pour une analyse d’expression différentielle. Pourquoi ? 
+
+En métagénomique, le séquençage est fait entre un mélange d’espèces. La qualité des reads pour une espèce precise est souvent faible entre les échantillons pour permettre un test statistique suffisant pour une analyse d’expression différentielle. 
+
+ 
+#### Que peut-on néanmoins apprendre à partir de ces données ? 
+
+On peut néanmoins apprendre la composition taxonomique, les genes presents, même si on peut pas affirmer leur niveau d’actiité précis.  
+ 
