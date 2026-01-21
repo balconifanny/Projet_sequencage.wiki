@@ -195,6 +195,32 @@ LEADING : Coupe les bases au tout début de la lecture si leur qualité est inf�
 TRAILING : Coupe les bases à la toute fin de la lecture si elles sont de mauvaise qualité. C'est essentiel car la qualité Illumina chute souvent en fin de lecture. 
 SLIDINGWINDOW : Elle scanne la lecture avec une fenêtre (ex: 4 bases) et coupe tout le reste de la lecture dès que la qualité moyenne de la fenêtre tombe sous un seuil 
 
+#### La majorité des échantillons se situent-ils désormais dans des plages de qualité acceptables ? 
+
+Oui car d'après nos rapports FastQC (ERR69 à ERR73), la quasi-totalité des indicateurs critiques sont passée au vert (PASS).  
+
+ 
+Réponses aux questions avec le fichier mutiqc.  
+ 
+
+#### Le trimming a-t-il permis d’améliorer la qualité des données pour la plupart des échantillons ? 
+
+Oui, de façon significative oui car le trimming a agi comme un "filtre de pureté" :en supprimant les bases de mauvaise qualité en fin de lecture (via TRAILING). 
+ 
+#### Faut-il éliminer certaines lectures (reads) en fonction de leur longueur ou de leur qualité après trimming ? 
+
+Non, ce n'est plus nécessaire car les lectures de trop faible qualité ont déjà été écartées par Trimmomatic (elles se trouvent dans les fichiers "unpaired"). 
+ 
+#### Le trimming a-t-il amélioré les scores de qualité par base ? 
+Non. Avant le trimming, on observe souvent une hausse  de la qualité autour de 37/38% de score Phred. Après Trimmomatic, le graphique "Per sequence quality scores" montrent toujours un scrore Phred moyen d’environ 37%. La qualité reste dans la zone verte jusqu'à la fin.  
+ 
+#### La contamination par les adaptateurs a-t-elle été significativement réduite ? 
+
+Oui, elle a été quasiment éliminée. Le graphique "Adapter Content" de MultiQC affiche désormais un statut PASS (vert) pour tous les échantillons. C'est une étape cruciale car sans cela, les séquences d'adaptateurs auraient pu être confondues avec de l'ADN bactérien. 
+#### Avez-vous exclu certains échantillons ? Expliquez. 
+
+Non, aucun échantillon n'a été exclu. Les 6 réplicas (ERR69 à ERR74) ont tous survécu au nettoyage avec des statistiques très homogènes. Cela signifie que même après un nettoyage, chaque échantillon a conservé une quantité suffisante de lectures appariées ("paired") pour être exploitable. 
+
 
 ## Alignement
 
