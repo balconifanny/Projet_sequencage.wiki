@@ -27,10 +27,6 @@ Un contig est une unité continue de zones plus ou moins conservées tandis qu�
 #### Que sont les k-mers ? 
 
 Les K-mers sont des peites séquences de k bases extraites de reads et permettent de detecter le chevauchement des reads et construire des graphiques d’assemblage. 
-
- 
-#### Quel(s) k-mer(s) devriez-vous utiliser ? 
-
  
 #### Quels sont les problèmes et les avantages du choix d’un petit k-mer ? 
 Et d’un grand k-mer ? 
@@ -90,9 +86,6 @@ Notre assemblage pourrait être considéré comme meilleur car avec 7 contigs et
 Néanmoins, nous remarquons une instabilité structurelle visible pas des mésassemblages et une incomplétude par rapport à la référence (l’assemblage ne couvre que 92% de la référence publique.  
  
 En conclusion, notre assemblage est meilleur pour découvrir de nouveaux gènes spécifiques à la souche E745 mais il est moins bon pour servir d’exemple structurelle à cause du nombre élevé de mésassemblages par rapport au génome public. 
-
-
-
 
 
 ## Annotation 
@@ -273,11 +266,7 @@ bwa index ../genome/E745.fasta
 
 (base) maevasama@MacBook-Air-de-Maeva raw_data % mkdir -p /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/6.Mapping_results; for id in 69 70 71 72 73 74; do echo "--- Mapping ERR${id} en cours ---"; bwa mem -t 8 /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/genome/E745.fasta /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/3.trimmed/ERR${id}_R1_paired.fq.gz /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/3.trimmed/ERR${id}_R2_paired.fq.gz | samtools view -Sb - | samtools sort - /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/6.Mapping_results/ERR${id}_sorted; samtools index /Users/maevasama/Documents/E-sante/Bioinfo/Projet/data/raw_data/6.Mapping_results/ERR${id}_sorted.bam; done 
 
-### Questions
-
-#### Quel pourcentage de vos lectures (reads) s’alignent sur vos contigs ? Pourquoi pensez-vous que c’est le cas ? 
-
- 
+### Questions 
 
 #### Quels problèmes potentiels peuvent empêcher des reads d’ARNm de s’aligner correctement sur les gènes du chromosome ? 
 
@@ -296,10 +285,6 @@ Procaryotes : les gènes ne contiennent que des exons. Donc l’ARNm est la co
 #### Quel pourcentage de reads s’alignent sur des gènes ? 
 
 Pour l’ADN -seq : 85 à 90% des reads s’alignent sur les gènes. L’annotation prokka nous montre que 3093 CDS pour 3,1 Mb : ce qui confirme que la majorité de l’ADN code pour des protéines. 
-#### Combien de reads ne s’alignent pas sur des gènes ? Que signifie cela ? 
-
- 
-
  
 #### Comment cela est-il lié au type de données de séquençage que vous analysez ? 
 
