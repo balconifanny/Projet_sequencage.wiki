@@ -325,10 +325,8 @@ Enfin la dernière étapes de cette analyse consiste a faire le comptage et l'an
 HTseq : -i locus_tag → identifiant unique du gène utilisé
 ERRXX_sorted.bam → alignements RNA-seq
 E747_clean.gff  → annotation génomique nettoyée
-DESseq2 : PARAMETRES
-Ma plot:
-volacano plot :
-heatmap :
+DESseq2 : object → DESeqDataSet à analyser 
+test → choix du test statistique
 
 
 ### Commande 
