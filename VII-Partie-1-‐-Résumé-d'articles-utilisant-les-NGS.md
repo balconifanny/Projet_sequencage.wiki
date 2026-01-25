@@ -27,4 +27,24 @@ L'association des trois marqueurs offre également une précision élevée avec 
 L'étude montre que l'exploitation de données NGS publiques est une stratégie efficace pour repérer des gènes d'intérêt liés à la tuberculose active. Cette approche est rapide, reproductible et beaucoup moins coûteuse que des analyses expérimentales. Les gènes GBP5, IFITM3 et EPSTIl apparaissent comme des biomarqueurs solides et pourraient renforcer les outils diagnostiques existants, voire ouvrir la voie à de nouvelles stratégies thérapeutiques. 
 
  
-# Alzheimer  
+# Cancer du sein 
+
+### Problématique
+En ce qui concerne le cancer du sein aux États-Unis, il a été observé des disparités raciales persistantes. Bien que l’incidence du cancer soit plus faible chez les femmes noires, le taux de mortalité est plus élevé chez ces dernières que chez les femmes blanches. Ces écarts pourraient s’expliquer par des facteurs biologiques et d’accès aux soins, mais les données nationales intégrant la génomique restent limitées.
+
+### Solution  
+à travers cette étude, des solutions ont été apportées: 
+par la comparaison des profils de bio marqueur, 
+l’utilisation du séquençage de nouvelle génération NGS pour identifier des altération génétiques comme PK3CA ou ESR1 
+
+### Outils utilisés
+L’équipe de recherche à mobiliser plusieurs outils, telles que: 
+l’utilisation des bases de données regroupant plus de 280 clinique d’oncologie aux États-Unis, 
+les technologies de NGS avec des tests de profilage génomiques analysant plus de 300 gènes,
+des modèles statistiques, tels que la méthode de Caplan, pour évaluer la survie 
+
+### Interprétation des données 
+L’analyse des 2384 patients révèle des différences majeures entre les patients noirs et les patients blancs. Donc les patientes noires sont diagnostiquées plus jeunes, mais présentent souvent des tumeurs à des stades beaucoup plus agressifs. Concernant le profilage génomique, la mutation PIK3CA est moins fréquente chez les patientes noires que chez les autres. Donc en première ligne, les patientes noires ont 38 % de chance en moins de recevoir des inhibiteurs de CDK 4/6. Elles sont donc plus souvent orientées vers la chimiothérapie. 
+
+### Conclusion 
+le NGS nous montre que les mutations PK3CA sont moins fréquentes chez un type de population plutôt que d’autres et malgré cette prévalence, le NSS est indispensable pour identifier le taux de patientes noires, pouvant bénéficier le thérapie ciblé. Un accès précoce et systématique au profil génomique est essentiel pour remplacer la chimiothérapie par la médecine de précision et réduire les disparités de survie. 
