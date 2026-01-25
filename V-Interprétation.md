@@ -10,11 +10,25 @@ Puis, quand regardons le taux de duplication, nous voyons qu’il est à 1,033. 
 Ensuite, focalisons-nous sur la précision et les erreurs. En regardant le mésassemblage, le rapport nous montre qu’ils sont au nombre de 86 : 82 relocations et 4 inversions. Le nombre est élevé, montrant que les séquences ont pu être mises bout à bout de manière incorrecte par rapport à la structure de référence. De plus, une longueur de l’assemblage ne correspond pas à la référence ce qui suggère la présence de plasmides ou d’impuretés. En observant le mismatches per 100 kb (taux d’erreur), nous voyons qu’il est nombre de 165,5. 
  
 En somme, l’assemblage bon techniquement car il est long et il y a peu de contigs, cependant on remarque la présence de nombreux mésassemblages par rapport à la référence.  
-## Annotation 
 
 ## Traitement des reads
 
-## Alignement 
+ Le rapport MultiQC montre que le séquençage est de bonne qualité. Les scores de fiabilité des bases sont excellents sur toute la longueur des lectures et il n'y a pas de pollution par des adaptateurs.
+
+La séparation des échantillons en deux groupes correspond aux conditions de l’expérience. Le groupe présentant un profil standard correspond à la culture en milieu riche, tandis que le groupe affichant des alertes de qualité correspond à la culture en sérum humain. Ces alertes reflètent la difficulté de la réalité biologique : le sérum est un milieu de stress où la bactérie modifie son expression, et c'est une matrice complexe rendant l'extraction d'ARN difficile.
+
+Le taux de duplication très élevé, dépassant 50%, est structurel et attendu. Il s'explique par la petite taille du génome bactérien, la réduction de la diversité des transcrits due au stress, et les cycles de PCR supplémentaires nécessaires pour compenser la faible quantité d'ARN dans le sérum.
+
+Le biais de séquence observé sur les premières bases correspond aux amorces aléatoires utilisées.
+
+En conclusion, les particularités observées valident la nature des échantillons décrite dans l'article. Les données sont cohérentes et exploitables pour l'analyse.
+
+
+L'analyse du second rapport MultiQC, correspondant aux données après nettoyage, montre que le filtrage a été strict mais efficace. Le volume de données a été massivement réduit : environ 60% des lectures ont été éliminées. Cette réduction garantit que seules les séquences de haute fiabilité ont été conservées.
+
+La qualité des données restantes est maintenant parfaite. Les séquences contaminantes et les adaptateurs ont totalement disparu. La longueur des lectures est restée quasiment  intacte à 100 paires de bases. Cela indique que le processus a privilégié la suppression des mauvaises lectures plutôt que de les raccourcir, pour préserver le maximum d'information pour l'alignement futur.
+
+Les taux de duplication restent significatifs (entre 30 et 45%) malgré le nettoyage, et la distinction entre les groupes BHI et sérum est toujours visible. Cela confirme qu'on a retiré le les erreurs techniques sans effacer le signal biologique. Ce jeu de données est maintenant propre et prêt pour l’alignement sur le génome. 
 
 ## Analyse de l'expression différentielle 
 
@@ -35,8 +49,6 @@ On remarque sur la Heatmap deux grands groupes, des gènes très exprimés dans 
 Les gènes identifiés sont tuf_1 (facteur d’élongation) qui permet la synthèse protéique et deux gènes impliqués dans le métabolisme énergétique, fba (Fructose-bisphosphate aldolase)  enzyme importante de la glycolyse et OMENCOFM_00077 similaire à P16336 (Phosphoglycerate mutase). 
 
 Les autres n’ont pas de gènes annotés (OMENCOFM_00054 et OMENCOFM_02337) donc pas de fonction connue mais peuvent être tout aussi important dans le métabolisme de la bactérie. 
-
- 
 
 ### Conclusion expression différentielle  
 
