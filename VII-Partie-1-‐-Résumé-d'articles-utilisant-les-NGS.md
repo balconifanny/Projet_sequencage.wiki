@@ -1,4 +1,4 @@
-## Tuberculose  
+# Tuberculose  
 
 Arya, Rakesh et al. “Computational reassessment of RNA-seq data reveals key genes in active tuberculosis.” PloS one vol. 19,6 e0305582. 27 Jun. 2024, doi:10.1371/journal.pone.0305582 
 
@@ -27,4 +27,4 @@ L'association des trois marqueurs offre également une précision élevée avec 
 L'étude montre que l'exploitation de données NGS publiques est une stratégie efficace pour repérer des gènes d'intérêt liés à la tuberculose active. Cette approche est rapide, reproductible et beaucoup moins coûteuse que des analyses expérimentales. Les gènes GBP5, IFITM3 et EPSTIl apparaissent comme des biomarqueurs solides et pourraient renforcer les outils diagnostiques existants, voire ouvrir la voie à de nouvelles stratégies thérapeutiques. 
 
  
-## Alzheimer  
+# Alzheimer  
